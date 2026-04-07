@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Generador UUID v4 - Herramientas para Desarrolladores" />
+  <title>Generador UUID</title>
+  <!-- Google Fonts: Inter for UI, JetBrains Mono for code -->
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <h1>Generador de UUID v4</h1>
+      <p class="lead">Genera uno o varios UUID (máximo 100) y cópialos fácilmente.</p>
+    </header>
+
+    <!-- LAYOUT VERTICAL: entrada arriba, resultado abajo -->
+    <section class="workspace layout">
+      <!-- PANEL INPUT: Simple (1 campo) -->
+      <div class="panel card controls-card panel-input">
+        <div class="field-group">
+          <label class="section-label" for="qty">Cantidad (máximo 100)</label>
+          <input id="qty" type="number" min="1" max="100" value="1" />
+        </div>
+        <div class="btn-group input-actions">
+          <button id="generate-btn" class="btn btn-primary">Generar</button>
+          <button id="clear-input-btn" class="btn btn-danger">Limpiar entrada</button>
+        </div>
+      </div>
+
+      <!-- PANEL OUTPUT: Resultado largo (lista de UUIDs) -->
+      <div class="panel card output-card panel-output">
+        <div class="output-header">
+          <span class="section-label">UUIDs Generados</span>
+          <span class="counter" id="counter"></span>
+        </div>
+        <textarea id="uuid-out" class="output-area" readonly placeholder="Los UUID generados aparecerán aquí..." aria-readonly="true" tabindex="0" role="region" aria-label="Lista de UUID"></textarea>
+        <div class="btn-group output-actions">
+          <button id="copy-all-btn" class="btn btn-secondary btn-output">Copiar todo</button>
+          <button id="download-btn" class="btn btn-secondary btn-output">Descargar</button>
+          <button id="clear-btn" class="btn btn-danger">Limpiar resultado</button>
+          <span id="statusMsg" class="status-msg" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">by UUID tool</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

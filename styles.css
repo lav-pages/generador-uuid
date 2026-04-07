@@ -1,0 +1,450 @@
+:root {
+  /* Spacing tokens */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Category: Herramientas para Desarrolladores (Indigo + Cyan) */
+  --c-primary: #ea580c;
+  --c-primary-lt: rgba(234, 88, 12, 0.14);
+  --c-accent: #fdba74;
+  --c-surface: #ffffff;
+  --c-bg: #fff7ed;
+  --c-text: #1f2937;
+  --c-muted: #6b7280;
+  --c-border: #fed7aa;
+  --c-success: #059669;
+  --c-danger: #dc2626;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  
+  /* Legacy aliases for compatibility */
+  --bg: var(--c-bg);
+  --surface: var(--c-surface);
+  --surface-alt: var(--c-primary-lt);
+  --accent: var(--c-primary);
+  --accent-dim: var(--c-primary-lt);
+  --text: var(--c-text);
+  --text-muted: var(--c-muted);
+  --border: var(--c-border);
+  --success: var(--c-success);
+  --danger: var(--c-danger);
+}
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #bcbcbb;
+  border-radius: 5px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+body {
+  background: linear-gradient(135deg, var(--c-bg) 0%, #ffffff 100%);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  max-width: 900px;
+  margin: 28px auto;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--c-primary);
+}
+
+.lead {
+  color: var(--c-muted);
+  margin-bottom: 24px;
+  font-size: 1rem;
+}
+
+/* LAYOUT VERTICAL — entrada arriba, resultado abajo */
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.card, .panel {
+  background: var(--c-surface);
+  padding: var(--space-lg);
+  border-radius: 12px;
+  border: 1px solid var(--c-border);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  transition: all 0.15s ease;
+}
+
+.card:hover, .panel:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.panel-input {
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.panel-output {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.section-label {
+  color: var(--c-muted);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+/* Inputs */
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input[type="number"]:focus,
+textarea:focus {
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px var(--c-primary-lt);
+  outline: none;
+}
+
+/* Output */
+.output-area {
+  background: color-mix(in srgb, var(--c-surface) 88%, var(--c-primary) 4%);
+  border: 1.5px dashed var(--c-border);
+  color: var(--c-text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  min-height: 280px;
+  max-height: 1200px;
+  overflow-y: auto;
+  flex: 1;
+  line-height: 1.8;
+  word-break: break-all;
+}
+
+.output-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.12s ease;
+}
+
+.btn-primary {
+  background: var(--c-primary);
+  color: var(--c-surface);
+  height: 42px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+  background: #3730a3;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--c-primary);
+  border: 1.5px solid var(--c-primary);
+  padding: 0 20px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-secondary:hover {
+  background: var(--c-primary-lt);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--c-muted);
+  border: 1.5px solid var(--c-border);
+  padding: 0 20px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-danger:hover {
+  color: var(--c-danger);
+  border-color: var(--c-danger);
+  background: rgba(220, 38, 38, 0.04);
+}
+
+.controls {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  margin-top: var(--space-md);
+}
+
+/* btn-group: espaciado obligatorio 20px mínimo entre campos y botones */
+.btn-group {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 4px;
+  flex-wrap: wrap;
+}
+
+.btn-group .btn {
+  white-space: nowrap;
+}
+
+/* Output button state - disabled until output available */
+.btn-output {
+  opacity: 0.4;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.btn-output.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Status message */
+.status-msg {
+  font-size: 0.8rem;
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.status-msg.visible {
+  opacity: 1;
+}
+
+.status-msg.success {
+  color: var(--c-success);
+}
+
+.status-msg.error {
+  color: var(--c-danger);
+}
+
+.status-msg.info {
+  color: var(--c-muted);
+}
+
+.status {
+  margin-left: 8px;
+  color: var(--c-muted);
+  font-size: 0.95rem;
+}
+
+.code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+}
+
+/* Counter badge */
+.counter {
+  font-size: 0.8rem;
+  color: var(--c-primary);
+  font-weight: 600;
+  background: var(--c-primary-lt);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: auto;
+}
+
+/* Animations from SPA system */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  60% {
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero {
+  animation: fadeUp 0.45s ease both;
+}
+
+.controls {
+  animation: fadeUp 0.45s 0.1s ease both;
+}
+
+.output-area {
+  animation: fadeUp 0.45s 0.2s ease both;
+}
+
+/* RESPONSIVE DESIGN — Breakpoints estándar */
+
+/* Tablet: 481px - 768px */
+@media (min-width: 481px) and (max-width: 768px) {
+  .app-shell {
+    padding: 20px 16px;
+  }
+
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .output-area {
+    min-height: 200px;
+    max-height: 400px;
+    font-size: 12px;
+  }
+
+  input[type="number"] {
+    max-width: 100%;
+  }
+
+  .btn-group {
+    gap: 6px;
+  }
+
+  .btn-group .btn {
+    flex: 1;
+    min-width: 80px;
+  }
+}
+
+/* Mobile: hasta 480px */
+@media (max-width: 480px) {
+  .app-shell {
+    margin: 16px auto;
+    padding: 16px 12px;
+  }
+
+  .hero h1 {
+    font-size: 1.3rem;
+  }
+
+  .layout {
+    gap: 16px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .output-area {
+    min-height: 160px;
+    max-height: 300px;
+    font-size: 11px;
+    padding: 12px;
+  }
+
+  input[type="number"] {
+    max-width: 100%;
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  .btn-group {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .btn {
+    width: 100%;
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .status-msg {
+    display: none;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+  }
+}
